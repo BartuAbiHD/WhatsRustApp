@@ -1,0 +1,46 @@
+[package]
+name = "whatsrustapp"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+publish = false
+description = "Unofficial native Windows messaging client for WhatsApp "
+
+[[bin]]
+name = "WhatsRustApp"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+chacha20poly1305 = "0.10"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "default_fonts", "glow"] }
+arboard = "3"
+env_logger = "0.11"
+image = { version = "0.25", default-features = false, features = ["gif", "jpeg", "png", "webp"] }
+log = "0.4"
+opus-decoder = "0.1"
+qrcode = { version = "0.14", default-features = false }
+rand = "0.9"
+rfd = "0.15"
+rodio = { version = "0.23", default-features = false, features = ["playback"] }
+symphonia = { version = "0.5", default-features = false, features = ["aac", "isomp4", "mp3", "ogg", "pcm", "vorbis", "wav"] }
+rusqlite = ">=0.37, <0.45"
+tauri-winrt-notification = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+tray-icon = "0.28"
+whatsapp-rust = "0.8"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Globalization", "Win32_Security", "Win32_Security_Cryptography", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
+
+[profile.dev]
+# Full debug info makes the build directory several times larger.
+debug = "line-tables-only"
+incremental = false
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+lto = "thin"
+strip = true
